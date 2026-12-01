@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.mrprince.arise.data.local.FitnessGoal
 import com.mrprince.arise.data.local.FitnessLevel
 import com.mrprince.arise.data.local.PlayerProfileRepository
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -17,7 +18,8 @@ import java.time.LocalDate
  * State holder for the first-launch ARISE player registration flow.
  */
 class OnboardingViewModel(
-    private val repository: PlayerProfileRepository
+    private val repository: PlayerProfileRepository,
+    private val externalScope: CoroutineScope? = null
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(OnboardingUiState())
@@ -152,7 +154,7 @@ class OnboardingViewModel(
         val level = snapshot.fitnessLevel ?: return
         val goal = snapshot.primaryGoal ?: return
 
-        viewModelScope.launch {
+        (externalScope ?: viewModelScope).launch {
             _uiState.update { it.copy(isSaving = true, saveError = null) }
             try {
                 repository.saveProfile(

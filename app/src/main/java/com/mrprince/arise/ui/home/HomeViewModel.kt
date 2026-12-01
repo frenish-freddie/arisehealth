@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.mrprince.arise.data.local.PlayerProfileRepository
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -14,7 +15,8 @@ import kotlinx.coroutines.launch
  * State holder for the Home Dashboard screen.
  */
 class HomeViewModel(
-    private val repository: PlayerProfileRepository? = null
+    private val repository: PlayerProfileRepository? = null,
+    externalScope: CoroutineScope? = null
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeSampleData.initialUiState())
@@ -22,7 +24,7 @@ class HomeViewModel(
 
     init {
         if (repository != null) {
-            viewModelScope.launch {
+            (externalScope ?: viewModelScope).launch {
                 repository.observeProfile().collect { profile ->
                     if (profile != null) {
                         _uiState.update { current ->

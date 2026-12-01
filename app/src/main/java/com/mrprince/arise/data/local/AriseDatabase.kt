@@ -11,7 +11,7 @@ import androidx.room.RoomDatabase
 @Database(
     entities = [PlayerProfileEntity::class],
     version = 1,
-    exportSchema = false
+    exportSchema = true
 )
 abstract class AriseDatabase : RoomDatabase() {
 

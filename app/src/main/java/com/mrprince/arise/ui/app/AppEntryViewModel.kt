@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.mrprince.arise.data.local.PlayerProfileEntity
 import com.mrprince.arise.data.local.PlayerProfileRepository
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -23,7 +24,8 @@ sealed interface AppLaunchState {
  * Root ViewModel deciding whether to present first-launch onboarding or the Home Dashboard.
  */
 class AppEntryViewModel(
-    repository: PlayerProfileRepository
+    repository: PlayerProfileRepository,
+    externalScope: CoroutineScope? = null
 ) : ViewModel() {
 
     val launchState: StateFlow<AppLaunchState> = repository.observeProfile()
@@ -35,7 +37,7 @@ class AppEntryViewModel(
             }
         }
         .stateIn(
-            scope = viewModelScope,
+            scope = externalScope ?: viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000L),
             initialValue = AppLaunchState.Loading
         )
