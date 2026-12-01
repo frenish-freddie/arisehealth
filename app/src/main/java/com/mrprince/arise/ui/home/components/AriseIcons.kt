@@ -153,6 +153,27 @@ object AriseIcons {
         }
     }
 
+    val Calendar: ImageVector by lazy {
+        strokeIcon("Calendar") {
+            moveTo(4.75f, 6.25f)
+            horizontalLineTo(19.25f)
+            arcToRelative(1f, 1f, 0f, isMoreThanHalf = false, isPositiveArc = true, 1f, 1f)
+            verticalLineTo(18.75f)
+            arcToRelative(1f, 1f, 0f, isMoreThanHalf = false, isPositiveArc = true, -1f, 1f)
+            horizontalLineTo(4.75f)
+            arcToRelative(1f, 1f, 0f, isMoreThanHalf = false, isPositiveArc = true, -1f, -1f)
+            verticalLineTo(7.25f)
+            arcToRelative(1f, 1f, 0f, isMoreThanHalf = false, isPositiveArc = true, 1f, -1f)
+            close()
+            moveTo(8f, 3.75f)
+            verticalLineTo(6.25f)
+            moveTo(16f, 3.75f)
+            verticalLineTo(6.25f)
+            moveTo(3.75f, 10f)
+            horizontalLineTo(20.25f)
+        }
+    }
+
     private fun strokeIcon(
         name: String,
         strokeWidth: Float = 1.65f,
